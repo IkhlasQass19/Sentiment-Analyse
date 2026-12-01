@@ -1,34 +1,17 @@
-# Analyze the Sentiment using Voice, Image, or Text
+# Sentiment analysis with text, speech and images
 
-## Description
-This project aims to perform sentiment analysis on various types of data: voice recordings, images, and text. By understanding the emotional tone behind these inputs, we can categorize them as positive, negative, or neutral.
+This Tkinter prototype exposes three input paths. Typed text and transcribed speech share a Keras text classifier. Uploaded images use a separate classifier. All three paths display a binary positive or negative label.
 
-## Features
-- **Voice Sentiment Analysis**: Convert spoken words to text and analyze sentiment.
-- **Image Sentiment Analysis**: Detect emotions and sentiments from images (requires deep learning models).
-- **Text Sentiment Analysis**: Process textual data to determine polarity (positive, negative, or neutral).
+| Input | Processing |
+| --- | --- |
+| Text | The saved tokenizer converts the sentence into a sequence, which is padded before text inference. |
+| Microphone | SpeechRecognition sends audio to its Google recognition backend. The text model then scores the transcript. |
+| Image | Pillow resizes the image to 256 × 256 pixels. The application scales the pixel values before running the image model. |
 
-## Getting Started
-1. **Installation**:
-   - Clone this repository to your local machine.
-   - Install the necessary dependencies (e.g., Python libraries, deep learning frameworks).
+The [desktop application](app.py) contains the three input handlers. The [text training notebook](TextClasification.ipynb) documents the recurrent classifier, and the repository includes the [tokenizer](tokenizer.pickle), [text model](sentiment_analysis_model.h5) and [image model](happysadmodel.h5).
 
-2. **Usage**:
-   - Refer to the specific subdirectories for voice, image, and text analysis.
-   - Follow the instructions in each subdirectory's README.
+**Startup dependency.** The application also loads `model1.h5` before opening the desktop window. That file is absent from this checkout, and the resulting `loaded_image_model` variable is unused by the image handler. This extra load must be resolved to run the interface from a fresh checkout.
 
-3. **Contributing**:
-   - Contributions are welcome! If you'd like to enhance any aspect of sentiment analysis, feel free to submit a pull request.
-
-## Technologies Used
-- Python
-- Deep Learning (for image analysis CNN)
-- Natural Language Processing (for text analysis + RNN)
-- Tkinter
 ## License
-This project is licensed under the MIT License. See LICENSE for details.
 
-## Contact
-For any questions or feedback, feel free to reach out to us via email or open an issue in this repository.
-
-Happy sentiment analyzing! 😊📈
+This project is licensed under the MIT License.
